@@ -1,0 +1,246 @@
+/*
+	style.css — Redesigned vertical layout for Weather App
+	- Dark, modern theme
+	- Card centered in the middle of the screen
+	- Heading at the top of the card, input below, button below input
+	- Elements stacked vertically with spacing
+	- Simple comments for beginners
+*/
+
+/* ---------- Root / Color variables ---------- */
+:root {
+	--bg: #071025;            /* page background */
+	--card: #0f1724;          /* card background */
+	--muted: #98a6b3;         /* muted text */
+	--accent: #3b82f6;        /* accent / button color */
+	--accent-contrast: #ffffff;
+}
+
+/* ---------- Page base / centering ---------- */
+html, body {
+	height: 100%;
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg, #041026 0%, var(--bg) 100%);
+	color: #e8f0f8;
+}
+
+/* Use flexbox to center the card in the viewport */
+body {
+	display: flex;
+	align-items: center;    /* center vertically */
+	justify-content: center;/* center horizontally */
+	padding: 2rem;         /* spacing for small viewports */
+}
+
+/* ---------- Main card (glassmorphism) ---------- */
+main {
+	width: 100%;
+	max-width: 420px;
+	position: relative;
+	background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+	border-radius: 16px;                /* rounded corners */
+	padding: 2rem;                      /* inner spacing */
+	display: flex;
+	flex-direction: column;              /* stack children vertically */
+	align-items: center;                 /* center children horizontally */
+	gap: 1rem;                           /* vertical spacing between elements */
+	overflow: hidden;
+	border: 1px solid rgba(255,255,255,0.06);
+	backdrop-filter: blur(8px);          /* glass blur */
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: 0 18px 50px rgba(2,6,23,0.7);
+	transition: transform 350ms cubic-bezier(.2,.9,.2,1), box-shadow 350ms ease;
+	animation: float 6s ease-in-out infinite; /* subtle floating */
+}
+
+/* Glowing accent behind the card */
+main::before {
+	content: "";
+	position: absolute;
+	inset: -40% -30% auto -30%;
+	height: 180px;
+	background: radial-gradient(closest-side, rgba(59,130,246,0.18), transparent 40%);
+	filter: blur(28px);
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* Lift and intensify glow on hover */
+main:hover {
+	transform: translateY(-8px) rotate(-0.2deg);
+	box-shadow: 0 30px 80px rgba(2,6,23,0.75), 0 6px 30px rgba(59,130,246,0.09);
+}
+
+/* ---------- Header / Title ---------- */
+header {
+	width: 100%;
+	text-align: center;            /* heading centered at top of card */
+}
+
+header h1 {
+	margin: 0;
+	font-size: 1.5rem;
+	color: #f3f9ff;
+	letter-spacing: 0.2px;
+	z-index: 2;
+}
+
+.subtitle {
+	margin: 0.25rem 0 0 0;
+	font-size: 0.92rem;
+	color: var(--muted);
+	z-index: 2;
+}
+
+/* Weather icon at top of card */
+.weather-icon {
+	font-size: 3rem;
+	width: 84px;
+	height: 84px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+	border: 1px solid rgba(255,255,255,0.06);
+	box-shadow: 0 8px 30px rgba(59,130,246,0.12);
+	color: #fff;
+	margin-top: -12px; /* tuck slightly into top for layered look */
+	z-index: 2;
+	transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+/* Icon hover slightly pops */
+.weather-icon:hover {
+	transform: translateY(-6px) scale(1.03);
+	box-shadow: 0 18px 40px rgba(59,130,246,0.2);
+}
+
+/* ---------- Form controls stacked vertically ---------- */
+#search {
+	width: 100%;
+	display: flex;
+	flex-direction: column;        /* stack input, then button */
+	gap: 0.75rem;                  /* space between input and button */
+	margin-top: 0.25rem;
+	z-index: 2; /* above decorative glows */
+}
+
+/* Input styling */
+#city-input {
+	width: 100%;
+	padding: 0.85rem 1rem;
+	font-size: 1rem;
+	border-radius: 12px;
+	border: 1px solid rgba(255,255,255,0.06);
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	color: #eaf4ff;
+	outline: none;
+	box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02);
+	transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+#city-input::placeholder {
+	color: var(--muted);
+}
+
+/* Button styling, full-width inside the card */
+#get-weather {
+	width: 100%;
+	padding: 0.95rem;
+	font-size: 1.05rem;
+	border: none;
+	border-radius: 12px;
+	background: linear-gradient(180deg, var(--accent), #2c6fe6);
+	color: var(--accent-contrast);
+	cursor: pointer;
+	box-shadow: 0 12px 30px rgba(59,130,246,0.18);
+	transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease, filter 220ms ease;
+	z-index: 2;
+}
+
+/* Smooth hover and active states for button */
+#get-weather:hover {
+	transform: translateY(-6px) scale(1.01);
+	box-shadow: 0 22px 48px rgba(59,130,246,0.28), 0 6px 24px rgba(2,6,23,0.5);
+}
+
+#get-weather:active {
+	transform: translateY(-2px);
+}
+
+/* ---------- Weather card content ---------- */
+#weather {
+	width: 100%;
+	margin-top: 0.6rem;
+	padding: 1rem;
+	border-radius: 12px;
+	background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+	text-align: center;
+	color: #dff0ff;
+	box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02);
+	z-index: 2;
+}
+
+#weather .location {
+	font-weight: 600;
+}
+
+#weather .temp {
+	font-size: 1.9rem;
+	font-weight: 700;
+	margin: 0.25rem 0;
+}
+
+#weather .desc {
+	color: var(--muted);
+	margin-top: 0.25rem;
+}
+
+/* small helper / error note */
+.note {
+	margin-top: 0.6rem;
+	color: #ffb4b4;
+	font-size: 0.92rem;
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width: 480px) {
+	main {
+		padding: 1.25rem;
+		max-width: 360px;
+		border-radius: 14px;
+	}
+
+	header h1 {
+		font-size: 1.25rem;
+	}
+
+	#city-input {
+		padding: 0.72rem;
+	}
+
+	#get-weather {
+		padding: 0.78rem;
+	}
+}
+
+/* ---------- Animations ---------- */
+@keyframes float {
+	0% { transform: translateY(0px); }
+	50% { transform: translateY(-8px); }
+	100% { transform: translateY(0px); }
+}
+
+/* Utility: visually hidden label for accessibility */
+.visually-hidden {
+	position: absolute !important;
+	height: 1px; width: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* End of file */
+

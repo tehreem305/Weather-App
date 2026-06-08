@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather App</title>
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main weather card: everything lives inside this centered card -->
+  <main>
+    <!-- Top icon / emoji representing weather (can be replaced with an image later) -->
+    <div class="weather-icon" aria-hidden="true">☀️</div>
+
+    <!-- App title and subtitle inside the card -->
+    <header>
+      <h1>Weather App</h1>
+      <p class="subtitle">Check weather anywhere</p>
+    </header>
+
+    <!-- Search section: enter a city name (stacked vertically) -->
+    <section id="search">
+      <!-- Label for screen readers and accessibility -->
+      <label for="city-input" class="visually-hidden">Enter city name</label>
+      <!-- Input where user types a city name -->
+      <input type="text" id="city-input" name="city" placeholder="e.g., London">
+      <!-- Button that will trigger the weather lookup -->
+      <button id="get-weather">Get Weather</button>
+    </section>
+
+    <!-- Weather display section: script.js will fill this with API results -->
+    <section id="weather" aria-live="polite">
+      <!-- Example content structure (will be replaced by JavaScript): -->
+      <!-- <p class="location">City, Country</p>
+           <p class="temp">Temperature: 20°C</p>
+           <p class="desc">Clear sky</p> -->
+    </section>
+  </main>
+
+  <!-- Link to external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
