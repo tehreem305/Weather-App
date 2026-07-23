@@ -1,5 +1,5 @@
 
-const apiKey = 'YOUR API KEY';
+const apiKey = 'e317e5ef573f4604b43172750260806';
 
 
 const apiUrl = 'https://api.weatherapi.com/v1/current.json';
